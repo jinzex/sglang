@@ -603,6 +603,9 @@ class FlashInferAttnBackend(AttentionBackend):
                 use_ragged=False,
                 encoder_lens=forward_batch.encoder_lens,
                 spec_info=forward_batch.spec_info,
+                # Match base decode's fixed split so the block verify's per-query attention is
+                # bitwise-identical to single-query decode (query-count-invariant reduction).
+                fixed_split_size=self.decode_split_tile_size,
             )
             self.forward_metadata = PrefillMetadata(
                 self.prefill_wrappers_verify,
